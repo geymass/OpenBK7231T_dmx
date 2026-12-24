@@ -54,7 +54,7 @@ void DMX_Show() {
 	for (int i = 0; i < 2; i++)
 #endif
 	{
-#if WINDOWS
+#if 1
 		// BREAK: pull TX low manually
 		HAL_PIN_Setup_Output(dmx_pin);
 		HAL_PIN_SetOutputValue(dmx_pin, 0);
