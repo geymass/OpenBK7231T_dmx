@@ -64,6 +64,7 @@
 
 #define ENABLE_DRIVER_DMX 1
 
+
 #if PLATFORM_XR809
 #define ENABLE_DRIVER_BATTERY					1
 #define ENABLE_OBK_BERRY						1
