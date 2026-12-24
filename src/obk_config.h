@@ -904,6 +904,9 @@
 #undef ENABLE_LOG2LFS
 #endif
 
+#define ENABLE_DRIVER_DMX 1
+
 
 // closing OBK_CONFIG_H
 #endif
+
