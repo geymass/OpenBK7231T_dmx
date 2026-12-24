@@ -55,10 +55,8 @@ void DMX_Show() {
 #endif
 	{
 #if 1
-		HAL_UART_Init(50000, 2, false, 0, -1);
-        HAL_UART_SendByte(0);
-        HAL_UART_Flush();
-        HAL_UART_Init(250000, 2, false, 0, -1);
+		 HAL_UART_SendByte(0);
+         HAL_UART_Flush();
 
 #else
 #define DMX_BREAK_DURATION_MICROS 88
