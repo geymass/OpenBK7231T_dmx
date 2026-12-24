@@ -110,7 +110,7 @@ void DMX_Init() {
 
 	HAL_UART_Init(250000, 2, false, dmx_pin, -1);
 }
-void DMX_RunQuickTick() {
+void DMX_OnEverySecond() {
     DMX_Show();
 }
 
