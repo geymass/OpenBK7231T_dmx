@@ -139,9 +139,9 @@ static driver_t g_drivers[] = {
 	//drvdetail:"requires":""}
 	{ "DMX",                                 // Driver Name
 	DMX_Init,                                // Init
-	DMX_OnEverySecond,                       // onEverySecond
+	NULL,                                    // onEverySecond
 	NULL,                                    // appendInformationToHTTPIndexPage
-	NULL,                                    // runQuickTick
+	DMX_RunQuickTick,                        // runQuickTick
 	DMX_Shutdown,                            // stopFunction
 	NULL,                                    // onChannelChanged
 	NULL,                                    // onHassDiscovery
