@@ -35,7 +35,7 @@ startDriver PixelAnim
 #include "drv_leds_shared.h"
 #include "drv_local.h"
 
-#define DMX_CHANNELS_SIZE 512
+#define DMX_CHANNELS_SIZE 16
 #define DMX_BUFFER_SIZE (DMX_CHANNELS_SIZE+1)
 
 static byte *g_dmxBuffer;
@@ -55,13 +55,11 @@ void DMX_Show() {
 #endif
 	{
 #if 1
-		// BREAK: pull TX low manually
-		HAL_PIN_Setup_Output(dmx_pin);
-		HAL_PIN_SetOutputValue(dmx_pin, 0);
-		HAL_Delay_us(120); // ≥88µs
-		HAL_PIN_SetOutputValue(dmx_pin, 1);
-		HAL_Delay_us(12); // MAB ≥8µs
-		HAL_UART_Init(250000, 2, false, dmx_pin, -1);
+		HAL_UART_Init(50000, 2, false, 0, -1);
+        HAL_UART_SendByte(0);
+        HAL_UART_Flush();
+        HAL_UART_Init(250000, 2, false, 0, -1);
+
 #else
 #define DMX_BREAK_DURATION_MICROS 88
 		uint32_t breakBaud = 1000000 * 8 / DMX_BREAK_DURATION_MICROS;
@@ -114,7 +112,9 @@ void DMX_Init() {
 	HAL_UART_Init(250000, 2, false, dmx_pin, -1);
 }
 void DMX_OnEverySecond() {
+    DMX_Show();
 }
+
 
 
 void DMX_Shutdown() {
