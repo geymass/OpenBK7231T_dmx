@@ -55,9 +55,10 @@ void DMX_Show() {
 #endif
 	{
 #if 1
-		 HAL_UART_SendByte(0);
-         HAL_UART_Flush();
-
+		*((volatile uint32_t *)0x00802200) = ((26000000 / 50000 - 1) << 8) | 0x03;
+        HAL_UART_SendByte(0);
+        HAL_UART_Flush();
+        *((volatile uint32_t *)0x00802200) = ((26000000 / 250000 - 1) << 8) | 0x03;
 #else
 #define DMX_BREAK_DURATION_MICROS 88
 		uint32_t breakBaud = 1000000 * 8 / DMX_BREAK_DURATION_MICROS;
